@@ -1,3 +1,19 @@
+
+# Trading AI Telegram Bot
+
+## Overview
+This Telegram bot combines a neural network engine (OpenAI + TradingView) with a set of over 15 technical indicators to generate clear signals for binary options and OTC assets. The bot guides you through the process from registering on Pocket Option to receiving a signal, presenting everything with user-friendly messages, buttons, and chart screenshots.
+You can connect to the bot and test it on Telegram: @AiSignal_GPTBot
+
+## What the bot does
+- Verifies the user via the Pocket Option postback server: checks registration + deposit and provides step-by-step instructions and a button for re-verification
+- After activation, opens a workspace where the user selects a pair → expiration time → receives a detailed signal (text or screenshot + win probability + indicators)
+- Stores a list of users and approved requests, and Pocket Option statuses are updated via the postback
+
+
+<img width="656" height="897" alt="image" src="https://github.com/user-attachments/assets/acff7845-bd51-4585-9690-2736bc46363c" />
+
+
 # Trading AI Telegram Bot
 
 ## Обзор
