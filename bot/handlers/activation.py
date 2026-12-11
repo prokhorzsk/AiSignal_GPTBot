@@ -72,10 +72,10 @@ async def _maybe_send_activation_reminder(message: Message, state: FSMContext, s
         "❗️To Чтобы получить доступ к полному потенциалу Бота, тебе нужно активировать его как можно скорее! \n\n"
         "✍️ Если забыл, как активировать бота, вот инструкция:\n\n"
         "1. Регистрируйся на торговой платформе и пополните счет👇\n"
-        "https://pocket-option.ai\n"
+        f"{settings.po_register_url}\n"
         "2. Отправь свой торговый ID в бот, чтобы запустить его.\n"
         "3. Получи свой первый сигнал и начните торговать.\n\n"
-        "🧑‍💻 Если тебе нужна помощь на любом этапе активации, пиши мне, буду рад помочь @your_support_username"
+        f"🧑‍💻 Если тебе нужна помощь на любом этапе активации, пиши мне, буду рад помочь @{settings.support_username}"
     )
     await _send_and_track(state, message.answer(reminder_text))
 
