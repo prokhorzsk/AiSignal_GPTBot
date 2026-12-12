@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     pocketoption_postback_path: str = "/pocketoption/postback"
     pocketoption_postback_port: int = 9009
     pocketoption_postback_host_port: int | None = None
+    pocketoption_postback_allowed_ips: str = ""  # comma-separated IPs/CIDRs of the broker
 
     # Analyzer
     analyzer_backend: str = "stub"
