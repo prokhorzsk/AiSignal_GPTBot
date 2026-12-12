@@ -58,6 +58,18 @@ docker compose up -d --build
 
 `start.sh` launches both the postback server and the bot inside one container; data is stored in `./data`.
 
+## Security
+
+- **Postback server hardening** (`bot/services/pocketoption/postback.py`):
+  - shared secret (16+ characters, required to start) compared in constant time with `hmac.compare_digest`
+  - optional IP allowlist for the broker (`POCKETOPTION_POSTBACK_ALLOWED_IPS`, IPs or CIDR)
+  - per-IP rate limit (HTTP 429) and a 16 KB request body limit
+  - strict validation of trader IDs and deposit amounts (finite, positive, bounded); secrets are never written to logs
+- **Anti-flood middleware** (`bot/throttling.py`): signals call TradingView, Chart-Img and OpenAI, so requests are rate-limited per user; admins are exempt
+- **Admin commands** (`/broadcast`, `/add`) check `BOT_ADMIN_IDS`
+- **Secrets** only in environment variables
+- Tests: `pytest tests/`
+
 ## Configuration
 
 All settings are documented in [`.env.example`](.env.example) and loaded by [`bot/config.py`](bot/config.py). The most important ones:
